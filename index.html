@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="white">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,17 +37,62 @@
       rel="stylesheet"
     />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Styles -->
 
     <style type="text/tailwindcss">
-      .bangla-font {
+      .siliguri-font {
         font-family: "Hind Siliguri", sans-serif;
       }
 
       .poppins-font {
         font-family: "Poppins", sans-serif;
       }
+
+      .tiro-bangla {
+        font-family: "Tiro Bangla", serif;
+      }
     </style>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <nav
+        class="bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 border-b-1 border-[#C6BDBD] p-4"
+      >
+        <!-- Main div -->
+        <div class="flex justify-between max-w-screen-2xl mx-auto">
+          <!-- Logo div -->
+          <div class="poppins-font flex items-center">
+            <h1 class="text-[20px] font-semibold leading-7">English</h1>
+            <img src="images/logo-fig.png" alt="" />
+            <h1 class="tiro-bangla text-[20px] font-medium leading-7 ml-1">
+              জানালা
+            </h1>
+          </div>
+
+          <!-- Button div -->
+          <div class="flex gap-4 items-center justify-normal">
+            <a href="">
+              <button class="btn btn-outline btn-primary">
+                <i class="fa-solid fa-circle-question"></i>FAQ
+              </button></a
+            >
+            <button class="btn btn-outline btn-primary">
+              <i class="fa-solid fa-book-open"></i>Learn
+            </button>
+            <button class="btn btn-outline btn-primary">
+              <i class="fa-solid fa-right-from-bracket"></i>Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main></main>
+  </body>
 </html>
