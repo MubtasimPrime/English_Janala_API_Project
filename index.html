@@ -61,7 +61,7 @@
     </style>
   </head>
   <body>
-    <header>
+    <header class="max-h-screen">
       <nav
         class="bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 border-b-1 border-[#C6BDBD] p-4"
       >
@@ -77,21 +77,72 @@
           </div>
 
           <!-- Button div -->
-          <div class="flex gap-4 items-center justify-normal">
+          <div class="flex gap-4 items-center justify-normal poppins-font">
             <a href="">
-              <button class="btn btn-outline btn-primary">
-                <i class="fa-solid fa-circle-question"></i>FAQ
+              <button class="btn btn-outline btn-primary font-semibold">
+                <i class="fa-solid fa-circle-question text-[1rem]"></i>FAQ
               </button></a
             >
-            <button class="btn btn-outline btn-primary">
-              <i class="fa-solid fa-book-open"></i>Learn
+            <button class="btn btn-outline btn-primary font-semibold">
+              <i class="fa-solid fa-book-open text-[1rem]"></i>Learn
             </button>
-            <button class="btn btn-outline btn-primary">
-              <i class="fa-solid fa-right-from-bracket"></i>Logout
+            <button class="btn btn-outline btn-primary font-semibold">
+              <i class="fa-solid fa-right-from-bracket text-[1rem]"></i>Logout
             </button>
           </div>
         </div>
       </nav>
+
+      <!-- Banner Part -->
+      <section class="max-w-screen-2xl mx-auto">
+        <!-- Main div -->
+        <div class="flex justify-between">
+          <!-- left content -->
+          <div class="flex flex-col gap-6 w-1/2 justify-center">
+            <h1 class="poppins-font font-bold text-5xl">
+              <span class="text-[#00BCFF]">English </span>is Easy!!
+            </h1>
+            <p class="siliguri-font text-2xl font-medium text-[#18181B]">
+              আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+              আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে
+              যাবে অন্য একটি Level এ
+            </p>
+
+            <!-- Input Div -->
+            <div class="flex flex-col gap-5">
+              <!-- Name Input -->
+              <label class="input validator">
+                <input
+                  id="name-input"
+                  type="input"
+                  required
+                  placeholder="Enter Your Name"
+                  pattern="[A-Za-z][A-Za-z0-9\-]*"
+                  maxlength="30"
+                />
+              </label>
+              <!-- Password Input -->
+              <label class="input validator">
+                <input type="password" required placeholder="Password" />
+              </label>
+            </div>
+
+            <!-- Button div -->
+            <div class="poppins-font">
+              <button
+                class="btn bg-[#422AD5] text-white hover:bg-gray-100 hover:text-[#422AD5] font-semibold"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
+
+          <!-- Right content -->
+          <div>
+            <img src="images/hero-student.png" alt="" />
+          </div>
+        </div>
+      </section>
     </header>
     <main></main>
   </body>
