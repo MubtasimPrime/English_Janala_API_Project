@@ -44,6 +44,14 @@
       rel="stylesheet"
     />
 
+    <!-- Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Styles -->
 
     <style type="text/tailwindcss">
@@ -57,6 +65,10 @@
 
       .tiro-bangla {
         font-family: "Tiro Bangla", serif;
+      }
+
+      .inter {
+        font-family: "Inter", sans-serif;
       }
     </style>
   </head>
@@ -157,18 +169,95 @@
           <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
         </h1>
         <!-- Lesson button -->
-        <div class="flex justify-center gap-5">
+        <div id="lesson-titles-div" class="flex justify-center gap-5 mb-10">
           <!-- 1 -->
-          <button class="btn btn-outline btn-primary font-semibold">
+          <!-- <button class="btn btn-outline btn-primary font-semibold">
             <i class="fa-solid fa-book-open text-[1rem]"></i>Learn
-          </button>
-          <!-- 2 -->
-          <button class="btn btn-outline btn-primary font-semibold">
-            <i class="fa-solid fa-book-open text-[1rem]"></i>Learn
-          </button>
+          </button> -->
         </div>
 
         <!-- Lesson Not selected part -->
+      </section>
+
+      <!-- Lesson Cards -->
+      <section
+        id="leasson-cards-div"
+        class="bg-[#F8F8F8] rounded-3xl p-8 mb-[12.5rem]"
+      >
+        <div class="grid grid-cols-3 gap-8">
+          <!-- Card-1 -->
+          <div class="bg-white rounded-xl p-14">
+            <div class="flex flex-col gap-6 justify-center items-center mb-10">
+              <h1 class="text-[32px] font-bold inter">Eager</h1>
+              <p class="text-xl font-medium inter">Meaning / Pronounciation</p>
+              <h2 class="siliguri-font text-gray-700 text-[2rem] font-semibold">
+                "আগ্রহী / ইগার"
+              </h2>
+            </div>
+
+            <!-- Button Div -->
+            <div class="flex justify-between">
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-circle-info text-xl text-[#374957]"></i>
+                </button>
+              </div>
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-volume-high text-xl text-[#374957]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Card-2 -->
+          <div class="bg-white rounded-xl p-14">
+            <div class="flex flex-col gap-6 justify-center items-center mb-10">
+              <h1 class="text-[32px] font-bold">Eager</h1>
+              <p class="text-xl font-medium">Meaning / Pronounciation</p>
+              <h2 class="siliguri-font text-gray-700 text-[2rem] font-semibold">
+                "আগ্রহী / ইগার"
+              </h2>
+            </div>
+
+            <!-- Button Div -->
+            <div class="flex justify-between">
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-circle-info text-xl text-[#374957]"></i>
+                </button>
+              </div>
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-volume-high text-xl text-[#374957]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Card-3 -->
+          <div class="bg-white rounded-xl p-14">
+            <div class="flex flex-col gap-6 justify-center items-center mb-10">
+              <h1 class="text-[32px] font-bold">Eager</h1>
+              <p class="text-xl font-medium">Meaning / Pronounciation</p>
+              <h2 class="siliguri-font text-gray-700 text-[2rem] font-semibold">
+                "আগ্রহী / ইগার"
+              </h2>
+            </div>
+
+            <!-- Button Div -->
+            <div class="flex justify-between">
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-circle-info text-xl text-[#374957]"></i>
+                </button>
+              </div>
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-volume-high text-xl text-[#374957]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- FAQ section -->
@@ -276,5 +365,6 @@
       </section>
     </footer>
     <script src="scripts/login.js"></script>
+    <script src="scripts/main.js"></script>
   </body>
 </html>
