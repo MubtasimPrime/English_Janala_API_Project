@@ -30,9 +30,9 @@ const displayLessonData = (lessonData) => {
   const cardsDiv = document.getElementById("lesson-cards-div");
   cardsDiv.innerHTML = "";
   for (let card of lessonData) {
-    console.log(card);
-    const parentSection = document.getElementById("lessonCardSection");
-    parentSection.classList.remove("hidden");
+    // console.log(card);
+    const lessonSelectDiv = document.getElementById("lesson-select-div");
+    lessonSelectDiv.classList.add("hidden");
     const dataDiv = document.createElement("div");
     dataDiv.innerHTML = `
               <div class="bg-white rounded-xl p-12 hover:bg-[#96c7f520] transition delay-100">
