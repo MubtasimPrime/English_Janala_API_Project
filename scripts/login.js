@@ -9,6 +9,7 @@ const login = () => {
 
     if (name === "" || name === "null") {
       alert("Please Tell your Name First");
+      return;
     }
 
     if (password === "123456") {
