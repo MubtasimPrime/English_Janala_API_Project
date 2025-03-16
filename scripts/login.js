@@ -20,6 +20,7 @@ const login = () => {
       });
     } else {
       alert("Wrong Password! Contact admin to get your Login Code.");
+      return;
     }
   });
 };

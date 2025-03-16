@@ -62,14 +62,17 @@ const displayLessonData = (lessonData) => {
               <h1 class="text-[32px] font-bold inter">${card.word}</h1>
               <p class="text-xl font-medium inter">Meaning / Pronounciation</p>
               <h2 class="siliguri-font text-gray-700 text-[28px] font-semibold text-center h-[84px]">
-                "${card.meaning} / ${card.pronunciation}"
+                 "${card.meaning ? card.meaning : "অর্থ নেই"} / ${
+      card.pronunciation
+    }"
+
               </h2>
             </div>
 
             <!-- Button Div -->
             <div class="flex justify-between">
               <div>
-                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                <button onclick= class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
                   <i class="fa-solid fa-circle-info text-xl text-[#374957]"></i>
                 </button>
               </div>
