@@ -12,7 +12,7 @@ const displayLessonTitles = (titles) => {
     // console.log(title);
     const titleBtn = document.createElement("button");
     titleBtn.innerHTML = `
-      <button onclick="loadLessonByLevel(${title.level_no})" class="btn btn-outline btn-primary font-semibold">
+      <button id="btn-${title.level_no}" onclick="loadLessonByLevel(${title.level_no})" class="btn btn-outline btn-primary font-semibold">
         <i class="fa-solid fa-book-open text-[1rem]"></i>Level - ${title.level_no}</button>
     `;
     titleDiv.append(titleBtn);
@@ -83,7 +83,13 @@ const loadLessonByLevel = (id) => {
   // console.log(url);
   fetch(url)
     .then((res) => res.json())
-    .then((data) => displayLessonData(data.data));
+    .then((data) => {
+      const clickedBtn = document.getElementById(`btn-${id}`);
+      // console.log(clickedBtn);
+      clickedBtn.classList.add("active");
+
+      displayLessonData(data.data);
+    });
 };
 
 loadLessonTitles();
