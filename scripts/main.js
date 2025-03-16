@@ -13,7 +13,7 @@ const displayLessonTitles = (titles) => {
     const titleBtn = document.createElement("button");
     titleBtn.innerHTML = `
       <button onclick="loadLessonByLevel(${title.level_no})" class="btn btn-outline btn-primary font-semibold">
-        <i class="fa-solid fa-book-open text-[1rem]"></i>${title.lessonName}</button>
+        <i class="fa-solid fa-book-open text-[1rem]"></i>Level - ${title.level_no}</button>
     `;
     titleDiv.append(titleBtn);
   }
@@ -29,10 +29,25 @@ const loadLessonData = () => {
 const displayLessonData = (lessonData) => {
   const cardsDiv = document.getElementById("lesson-cards-div");
   cardsDiv.innerHTML = "";
+  // console.log(lessonData.length);
+  if (lessonData.length === 0) {
+    cardsDiv.innerHTML = `
+            <div
+          id="No-lesson-div"
+          class="siliguri-font col-span-full place-items-center py-[4rem]"
+        >
+          <img class="mb-4" src="images/alert-error.png" alt="" />
+          <p class="text-[#79716B] text-[.875rem] mb-3">
+            এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।
+          </p>
+          <h1 class="text-4xl text-[#292524]">নেক্সট Lesson এ যান</h1>
+        </div>
+    `;
+    return;
+  }
   for (let card of lessonData) {
     // console.log(card);
-    const lessonSelectDiv = document.getElementById("lesson-select-div");
-    lessonSelectDiv.classList.add("hidden");
+
     const dataDiv = document.createElement("div");
     dataDiv.innerHTML = `
               <div class="bg-white rounded-xl p-12 hover:bg-[#96c7f520] transition delay-100">
@@ -65,7 +80,7 @@ const displayLessonData = (lessonData) => {
 
 const loadLessonByLevel = (id) => {
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
-  console.log(url);
+  // console.log(url);
   fetch(url)
     .then((res) => res.json())
     .then((data) => displayLessonData(data.data));
