@@ -1,20 +1,73 @@
+// Title show
 const loadLessonTitles = () => {
   //Fetch
   fetch("https://openapi.programming-hero.com/api/levels/all")
     .then((response) => response.json())
     .then((data) => displayLessonTitles(data.data));
 };
-loadLessonTitles();
 
 const displayLessonTitles = (titles) => {
   const titleDiv = document.getElementById("lesson-titles-div");
   for (let title of titles) {
-    console.log(title);
+    // console.log(title);
     const titleBtn = document.createElement("button");
     titleBtn.innerHTML = `
-      <button class="btn btn-outline btn-primary font-semibold">
+      <button onclick="loadLessonByLevel(${title.level_no})" class="btn btn-outline btn-primary font-semibold">
         <i class="fa-solid fa-book-open text-[1rem]"></i>${title.lessonName}</button>
     `;
     titleDiv.append(titleBtn);
   }
 };
+
+//Card show
+const loadLessonData = () => {
+  fetch("https://openapi.programming-hero.com/api/level/5")
+    .then((response) => response.json())
+    .then((data) => displayLessonData(data.data));
+};
+
+const displayLessonData = (lessonData) => {
+  const cardsDiv = document.getElementById("lesson-cards-div");
+  cardsDiv.innerHTML = "";
+  for (let card of lessonData) {
+    console.log(card);
+    const dataDiv = document.createElement("div");
+    dataDiv.innerHTML = `
+              <div class="bg-white rounded-xl p-12 hover:bg-[#96c7f520] transition delay-100">
+            <div class="flex flex-col gap-6 justify-center items-center mb-2">
+              <h1 class="text-[32px] font-bold inter">${card.word}</h1>
+              <p class="text-xl font-medium inter">Meaning / Pronounciation</p>
+              <h2 class="siliguri-font text-gray-700 text-[28px] font-semibold text-center h-[84px]">
+                "${card.meaning} / ${card.pronunciation}"
+              </h2>
+            </div>
+
+            <!-- Button Div -->
+            <div class="flex justify-between">
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-circle-info text-xl text-[#374957]"></i>
+                </button>
+              </div>
+              <div>
+                <button class="btn btn-soft bg-[#1A91FF20] hover:bg-gray-300">
+                  <i class="fa-solid fa-volume-high text-xl text-[#374957]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+    `;
+    cardsDiv.append(dataDiv);
+  }
+};
+
+const loadLessonByLevel = (id) => {
+  const url = `https://openapi.programming-hero.com/api/level/${id}`;
+  console.log(url);
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => displayLessonData(data.data));
+};
+
+loadLessonTitles();
+// loadLessonData();
