@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="white">
+<html lang="en" data-theme="white" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,9 +52,15 @@
       rel="stylesheet"
     />
 
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <!-- Styles -->
 
     <style type="text/tailwindcss">
+      /* html {
+        scroll-behavior: smooth;
+      } */
       .siliguri-font {
         font-family: "Hind Siliguri", sans-serif;
       }
@@ -93,17 +99,23 @@
 
         <!-- Button div -->
         <div class="flex gap-4 items-center justify-normal poppins-font">
-          <a href="">
+          <a href="#faq-section">
             <button class="btn btn-outline btn-primary font-semibold">
               <i class="fa-solid fa-circle-question text-[1rem]"></i>FAQ
-            </button></a
-          >
-          <button class="btn btn-outline btn-primary font-semibold">
-            <i class="fa-solid fa-book-open text-[1rem]"></i>Learn
-          </button>
-          <button class="btn btn-outline btn-primary font-semibold">
-            <i class="fa-solid fa-right-from-bracket text-[1rem]"></i>Logout
-          </button>
+            </button>
+          </a>
+
+          <a href="#lesson-section">
+            <button class="btn btn-outline btn-primary font-semibold">
+              <i class="fa-solid fa-book-open text-[1rem]"></i>Learn
+            </button>
+          </a>
+
+          <a href="#">
+            <button class="btn btn-outline btn-primary font-semibold">
+              <i class="fa-solid fa-right-from-bracket text-[1rem]"></i>Logout
+            </button>
+          </a>
         </div>
       </div>
     </nav>
@@ -151,6 +163,7 @@
             <!-- Button div -->
             <div class="poppins-font">
               <button
+                id="start-btn"
                 class="btn bg-[#422AD5] text-white hover:bg-gray-100 hover:text-[#422AD5] font-semibold"
               >
                 Get Started
@@ -168,7 +181,7 @@
 
     <main class="max-w-screen-2xl mx-auto">
       <!-- Lesson Part -->
-      <section>
+      <section id="lesson-section" class="pt-[6.25rem] min-h-screen">
         <h1 class="text-4xl leading-10 font-bold mb-9 text-center poppins-font">
           <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
         </h1>
@@ -179,38 +192,38 @@
             <i class="fa-solid fa-book-open text-[1rem]"></i>Learn
           </button> -->
         </div>
+        <!-- Dynamic Card -->
+        <div
+          id="lesson-cards-div"
+          class="grid grid-cols-3 gap-8 bg-[#F8F8F8] rounded-3xl p-8 mb-[12.5rem]"
+        >
+          <!-- No Lesson click next div -->
+          <div
+            id="No-lesson-div"
+            class="siliguri-font col-span-full place-items-center py-[4rem] hidden"
+          >
+            <img class="mb-4" src="images/alert-error.png" alt="" />
+            <p class="text-[#79716B] text-[.875rem] mb-3">
+              এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।
+            </p>
+            <h1 class="text-4xl text-[#292524]">নেক্সট Lesson এ যান</h1>
+          </div>
 
-        <!-- Lesson Not selected part -->
+          <!-- Lesson Select div -->
+          <div class="siliguri-font col-span-full place-items-center py-[4rem]">
+            <p class="text-[#79716B] text-[.875rem] mb-3">
+              আপনি এখনো কোন Lesson Select করেন নি
+            </p>
+            <h1 class="text-4xl text-[#292524]">একটি Lesson Select করুন।</h1>
+          </div>
+        </div>
       </section>
 
-      <!-- Dynamic Card -->
-      <div
-        id="lesson-cards-div"
-        class="grid grid-cols-3 gap-8 bg-[#F8F8F8] rounded-3xl p-8 mb-[12.5rem]"
-      >
-        <!-- No Lesson click next div -->
-        <div
-          id="No-lesson-div"
-          class="siliguri-font col-span-full place-items-center py-[4rem] hidden"
-        >
-          <img class="mb-4" src="images/alert-error.png" alt="" />
-          <p class="text-[#79716B] text-[.875rem] mb-3">
-            এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।
-          </p>
-          <h1 class="text-4xl text-[#292524]">নেক্সট Lesson এ যান</h1>
-        </div>
-
-        <!-- Lesson Select div -->
-        <div class="siliguri-font col-span-full place-items-center py-[4rem]">
-          <p class="text-[#79716B] text-[.875rem] mb-3">
-            আপনি এখনো কোন Lesson Select করেন নি
-          </p>
-          <h1 class="text-4xl text-[#292524]">একটি Lesson Select করুন।</h1>
-        </div>
-      </div>
-
       <!-- FAQ section -->
-      <section class="flex flex-col gap-5 poppins-font">
+      <section
+        id="faq-section"
+        class="flex flex-col gap-5 poppins-font pt-[6.25rem] min-h-screen"
+      >
         <h1 class="text-center text-4xl font-bold leading-10 mb-10">
           <span class="text-[#00BCFF]">Frequently </span>Asked Questions
         </h1>

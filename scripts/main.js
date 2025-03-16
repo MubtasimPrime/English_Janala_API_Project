@@ -1,3 +1,10 @@
+const removeActiveClass = () => {
+  const activeBtn = document.getElementsByClassName("active");
+  for (let btn of activeBtn) {
+    btn.classList.remove("active");
+  }
+};
+
 // Title show
 const loadLessonTitles = () => {
   //Fetch
@@ -84,6 +91,7 @@ const loadLessonByLevel = (id) => {
   fetch(url)
     .then((res) => res.json())
     .then((data) => {
+      removeActiveClass();
       const clickedBtn = document.getElementById(`btn-${id}`);
       // console.log(clickedBtn);
       clickedBtn.classList.add("active");
