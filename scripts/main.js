@@ -31,6 +31,8 @@ const displayLessonData = (lessonData) => {
   cardsDiv.innerHTML = "";
   for (let card of lessonData) {
     console.log(card);
+    const parentSection = document.getElementById("lessonCardSection");
+    parentSection.classList.remove("hidden");
     const dataDiv = document.createElement("div");
     dataDiv.innerHTML = `
               <div class="bg-white rounded-xl p-12 hover:bg-[#96c7f520] transition delay-100">
