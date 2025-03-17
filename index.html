@@ -110,7 +110,11 @@
           </a>
 
           <a href="#">
-            <button class="btn btn-outline btn-primary font-semibold">
+            <button
+              id="logout-btn"
+              onclick="logout()"
+              class="btn btn-outline btn-primary font-semibold"
+            >
               <i class="fa-solid fa-right-from-bracket text-[1rem]"></i>Logout
             </button>
           </a>
@@ -137,7 +141,7 @@
             <!-- Input Div -->
             <div class="flex flex-col gap-5">
               <!-- Name Input -->
-              <label class="input validator">
+              <label class="input">
                 <input
                   id="name-input"
                   type="input"
@@ -148,7 +152,7 @@
                 />
               </label>
               <!-- Password Input -->
-              <label class="input validator">
+              <label class="input">
                 <input
                   id="pass-input"
                   type="password"

@@ -25,6 +25,8 @@ const login = () => {
         text: "চলুন আজ নতুন কিছু শেখা যাক।",
         icon: "success",
       });
+      nameInput.value = "";
+      passInput.value = "";
     } else {
       alert("Wrong Password! Contact admin to get your Login Code.");
       return;
@@ -33,6 +35,15 @@ const login = () => {
 };
 
 login();
+
+const logout = () => {
+  const navTag = document.getElementById("nav-tag");
+  const bannerTag = document.getElementById("banner-tag");
+  const mainTag = document.getElementById("main-tag");
+  bannerTag.classList.remove("hidden");
+  mainTag.classList.add("hidden");
+  navTag.classList.add("hidden");
+};
 
 const showSpinner = () => {
   document.getElementById("spinner").classList.remove("hidden");
