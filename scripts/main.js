@@ -5,6 +5,7 @@ const login = () => {
   const navTag = document.getElementById("nav-tag");
   const bannerTag = document.getElementById("banner-tag");
   const mainTag = document.getElementById("main-tag");
+  // const footerTag = document.getElementById("footer-tag");
 
   startBtn.addEventListener("click", () => {
     const name = nameInput.value.trim();
@@ -19,6 +20,7 @@ const login = () => {
       bannerTag.classList.add("hidden");
       mainTag.classList.remove("hidden");
       navTag.classList.remove("hidden");
+      // footerTag.classList.add("hidden");
       loadLessonTitles();
       Swal.fire({
         title: "অভিনন্দন!",
