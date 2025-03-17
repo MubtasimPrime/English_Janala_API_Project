@@ -1,3 +1,39 @@
+const login = () => {
+  const startBtn = document.getElementById("start-btn");
+  const nameInput = document.getElementById("name-input");
+  const passInput = document.getElementById("pass-input");
+  const navTag = document.getElementById("nav-tag");
+  const bannerTag = document.getElementById("banner-tag");
+  const mainTag = document.getElementById("main-tag");
+
+  startBtn.addEventListener("click", () => {
+    const name = nameInput.value.trim();
+    const password = passInput.value.trim();
+
+    if (name === "" || name === "null") {
+      alert("Please Tell your Name First");
+      return;
+    }
+
+    if (password === "123456") {
+      bannerTag.classList.add("hidden");
+      mainTag.classList.remove("hidden");
+      navTag.classList.remove("hidden");
+      loadLessonTitles();
+      Swal.fire({
+        title: "অভিনন্দন!",
+        text: "চলুন আজ নতুন কিছু শেখা যাক।",
+        icon: "success",
+      });
+    } else {
+      alert("Wrong Password! Contact admin to get your Login Code.");
+      return;
+    }
+  });
+};
+
+login();
+
 const showSpinner = () => {
   document.getElementById("spinner").classList.remove("hidden");
   document.getElementById("lesson-cards-div").classList.add("hidden");
@@ -156,7 +192,7 @@ const loadLessonByLevel = (id) => {
     .then((data) => {
       removeActiveClass();
       const clickedBtn = document.getElementById(`btn-${id}`);
-      console.log(clickedBtn);
+      // console.log(clickedBtn);
       clickedBtn.classList.add("active");
 
       displayLessonData(data.data);
@@ -164,5 +200,5 @@ const loadLessonByLevel = (id) => {
     });
 };
 
-loadLessonTitles();
+// loadLessonTitles();
 // loadLessonData();

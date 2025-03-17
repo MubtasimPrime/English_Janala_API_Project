@@ -81,7 +81,8 @@
   </head>
   <body>
     <nav
-      class="border-b-1 border-[#C6BDBD] p-4 sticky top-0 z-10 bg-transparent backdrop-blur-xl drop-shadow-2xl"
+      id="nav-tag"
+      class="border-b-1 border-[#C6BDBD] p-4 sticky top-0 z-10 bg-transparent backdrop-blur-xl drop-shadow-2xl hidden"
     >
       <!-- Main div -->
       <div class="flex justify-between max-w-screen-2xl mx-auto">
@@ -117,7 +118,7 @@
       </div>
     </nav>
 
-    <header class="h-screen">
+    <header id="banner-tag" class="h-screen flex justify-center items-center">
       <!-- Banner Part -->
       <section class="max-w-screen-2xl mx-auto">
         <!-- Main div -->
@@ -176,7 +177,7 @@
       </section>
     </header>
 
-    <main class="max-w-screen-2xl mx-auto">
+    <main id="main-tag" class="max-w-screen-2xl mx-auto hidden">
       <!-- Lesson Part -->
       <section id="lesson-section" class="pt-[6.25rem] min-h-screen">
         <h1 class="text-4xl leading-10 font-bold mb-9 text-center poppins-font">
@@ -311,9 +312,9 @@
       </dialog>
     </main>
 
-    <footer class="mt-[12.5rem] border-t-2 border-[#ffebeb]">
+    <footer class="mt-0 border-t-2 border-[#ffebeb]">
       <section
-        class="max-w-screen-2xl mx-auto flex justify-between py-[6.25rem]"
+        class="max-w-screen-2xl mx-auto flex justify-between py-[3.75rem]"
       >
         <!-- Left content -->
         <div>
