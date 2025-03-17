@@ -45,25 +45,37 @@ const displayWordsDetails = (word) => {
   console.log(word);
   document.getElementById("word_details").showModal();
   const detailsDiv = document.getElementById("details-div");
+  const singleSynonyms = word.synonyms
+    .map(
+      (synonym) =>
+        `
+        <button
+                class="btn bg-[#EDF7FF] text-black hover:bg-gray-100 hover:text-[#422AD5] font-normal text-[1.25rem]"
+              >
+                ${synonym}
+        </button>
+    `
+    )
+    .join("");
   detailsDiv.innerHTML = `
               <h1 class="font-semibold text-4xl mb-8">
-              Eager ( <i class="fa-solid fa-microphone-lines"></i> : ইগার)
+              ${word.word} ( <i class="fa-solid fa-microphone-lines"></i> : ${
+    word.pronunciation
+  })
             </h1>
             <h2 class="mb-3 text-2xl font-semibold">Meaning</h2>
-            <p class="mb-8 siliguri-font text-2xl font-medium">আগ্রহী</p>
+            <p class="mb-8 siliguri-font text-2xl font-medium">${
+              word.meaning ? word.meaning : "অর্থ পাওয়া যায় নি ।"
+            }</p>
             <h2 class="text-2xl font-semibold mb-3">Example</h2>
             <p class="text-2xl mb-8">
-              The kids were eager to open their gifts.
+              ${word.sentence}
             </p>
             <h2 class="text-2xl siliguri-font font-medium mb-2">
               সমার্থক শব্দ গুলো
             </h2>
-            <div>
-              <button
-                class="btn bg-[#EDF7FF] text-black hover:bg-gray-100 hover:text-[#422AD5] font-normal text-[1.25rem]"
-              >
-                excited
-              </button>
+            <div class="space-x-2">
+            ${singleSynonyms}
             </div>
   `;
 };
