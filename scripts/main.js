@@ -1,3 +1,13 @@
+const showSpinner = () => {
+  document.getElementById("spinner").classList.remove("hidden");
+  document.getElementById("lesson-cards-div").classList.add("hidden");
+};
+
+const hideSpinner = () => {
+  document.getElementById("spinner").classList.add("hidden");
+  document.getElementById("lesson-cards-div").classList.remove("hidden");
+};
+
 const removeActiveClass = () => {
   const activeBtn = document.getElementsByClassName("active");
   for (let btn of activeBtn) {
@@ -138,6 +148,7 @@ const displayLessonData = (lessonData) => {
 };
 
 const loadLessonByLevel = (id) => {
+  showSpinner();
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
   // console.log(url);
   fetch(url)
@@ -145,10 +156,11 @@ const loadLessonByLevel = (id) => {
     .then((data) => {
       removeActiveClass();
       const clickedBtn = document.getElementById(`btn-${id}`);
-      // console.log(clickedBtn);
+      console.log(clickedBtn);
       clickedBtn.classList.add("active");
 
       displayLessonData(data.data);
+      hideSpinner();
     });
 };
 
