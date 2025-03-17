@@ -240,9 +240,21 @@
           <div class="collapse-title font-semibold text-[1rem]">
             1. Difference between var, let, and const.
           </div>
-          <div class="collapse-content text-sm text-[#62748E] text-[1rem]">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+          <div
+            class="collapse-content text-sm text-[#62748E] text-[1rem] text-justify"
+          >
+            In JavaScript, var, let and const are used to declare variables, but
+            they are some differences. 'var' is function-scoped, but 'let' and
+            'const' is block-scoped. 'var' can be reassigned and redeclared. On
+            the other hand, let allows reassignment but not redeclaration. And
+            'const' don't allow to do reassignment and redeclaration but using
+            it, objects and arrays values can still be modified. Variable
+            declared with 'var' are hoisted top of their scope, they can be used
+            before they are declared, but their value is initialized as
+            undefined until the declaration is happened. On the other hand,
+            'var' and 'const' are also hoisted, but they are not initialized
+            with a value, where attempting to access them before their
+            declaration gives error.
           </div>
         </div>
         <!-- 2 -->
@@ -251,9 +263,18 @@
           <div class="collapse-title font-semibold text-[1rem]">
             2. Difference between map(), forEach(), and filter().
           </div>
-          <div class="collapse-content text-sm text-[#62748E] text-[1rem]">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+          <div
+            class="collapse-content text-sm text-[#62748E] text-[1rem] text-justify"
+          >
+            Difference between map(), forEach(), and filter() - The map()
+            receives a function as a parameter and apply the code on each
+            element then returns an new array. It will not change the original
+            array. On the other hand, the forEach() receives a function as an
+            argument and it applies the same code to every element. Also it will
+            not change the original array. And the filter() method receives
+            function as a parameter. It runs the function for each element in
+            the array. It returns an new array which satisfies the condition
+            applied. It will not change the original array.
           </div>
         </div>
         <!-- 3 -->
@@ -261,11 +282,22 @@
           <input type="radio" name="my-accordion-3" checked="checked" />
           <div class="collapse-title font-semibold text-[1rem]">
             3. Explain arrow functions and how they are different from regular
-            functions
+            functions.
           </div>
-          <div class="collapse-content text-sm text-[#62748E] text-[1rem]">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+          <div
+            class="collapse-content text-sm text-[#62748E] text-[1rem] text-justify"
+          >
+            Using arrow function, we can write codes in a short way. Because
+            they have shorter syntax compared to regular function. Example:
+            'function add(a,b){ return a+b;}', this is regular function. On the
+            other hand, 'const add=()=>a+b;' this is arrow function. When the
+            function body contains single expression, we can omit the curly
+            braces {} and the return keyword but using regular function we can't
+            do it. When the function have only one parameter, we can omit also
+            the parentheses, 'const square=x=>x*x;'. Arrow function do not have
+            their own 'this' context but the regular function have it. Regular
+            function have an arguments object, but arrow function do not have
+            their own arguments object.
           </div>
         </div>
         <!-- 4 -->
@@ -274,9 +306,19 @@
           <div class="collapse-title font-semibold text-[1rem]">
             4. How JavaScript Promises work?
           </div>
-          <div class="collapse-content text-sm text-[#62748E] text-[1rem]">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+          <div
+            class="collapse-content text-sm text-[#62748E] text-[1rem] text-justify"
+          >
+            Promises are a powerful feature for handling asynchronous
+            operations. A promise represents a value that may be available now,
+            in the future, or never. There are three states of a promise -
+            pending, fulfilled, rejected. Pending is the initial state, means
+            operation is still in progress. Fulfilled (Resolved) means operation
+            completed successfully. And Rejected means the operation failed.
+            Example: 'const myPromise= new Promise((resolve,
+            reject)=>{//operations});'. By using .then() and .catch() return
+            promises, allowing to chain them together. Async/await are modern
+            syntax, making asynchronous code look more like synchronous code.
           </div>
         </div>
         <!-- 5 -->
@@ -286,8 +328,16 @@
             5. How closures work in JavaScript?
           </div>
           <div class="collapse-content text-sm text-[#62748E] text-[1rem]">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+            A closure gives a function access to variables from its outer scope,
+            even after the outer function has finished executing. Example of a
+            closure:
+            <img class="mt-3 rounded mb-3" src="images/closure.png" alt="" />
+            Here, innerFunction accesses outerVariable, even though
+            outerVariable is not defined within innerFunction. When
+            outerFunction is called, it returns innerFunction, which is stored
+            in the variable closure. When closure() is called, it logs the value
+            of outerVariable, even though outerFunction has already finished
+            executing.
           </div>
         </div>
       </section>
